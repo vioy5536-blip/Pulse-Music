@@ -1,0 +1,8 @@
+HSPLcom/orbit/music/MainActivity;->**(**)**
+HSPLcom/orbit/music/MainShellActivity;->**(**)**
+HSPLcom/orbit/music/OrbitApplication;->**(**)**
+HSPLcom/orbit/music/ui/**;->**(**)**
+HSPLcom/orbit/music/playback/MusicPlayer**;->**(**)**
+HSPLcom/orbit/music/playback/MusicPlaybackService**;->**(**)**
+HSPLcom/orbit/music/data/artwork/**;->**(**)**
+Lcom/orbit/music/ui/**;

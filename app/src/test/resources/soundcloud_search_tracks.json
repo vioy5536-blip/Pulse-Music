@@ -1,0 +1,109 @@
+{
+  "collection": [
+    {
+      "artwork_url": "https://i1.sndcdn.com/artworks-IZUwgrJYVtzp62nu-gEoAzQ-large.jpg",
+      "caption": null,
+      "commentable": true,
+      "comment_count": 878,
+      "created_at": "2024-12-19T21:24:36Z",
+      "description": "У батарей by nyan.mp3",
+      "downloadable": false,
+      "duration": 107418,
+      "full_duration": 107442,
+      "embeddable_by": "all",
+      "genre": "Hip-hop & Rap",
+      "has_downloads_left": false,
+      "id": 1990215387,
+      "kind": "track",
+      "last_modified": "2024-12-19T21:24:36Z",
+      "license": "all-rights-reserved",
+      "likes_count": 25690,
+      "permalink": "u-batarey",
+      "permalink_url": "https://soundcloud.com/llrhymes/u-batarey",
+      "playback_count": 1890274,
+      "public": true,
+      "publisher_metadata": {
+        "id": 1990215387,
+        "urn": "soundcloud:tracks:1990215387",
+        "artist": "nyan.mp3",
+        "contains_music": true
+      },
+      "reposts_count": 248,
+      "secret_token": null,
+      "sharing": "public",
+      "state": "finished",
+      "streamable": true,
+      "tag_list": "\"nyan mp3 у батарей\"",
+      "title": "У батарей",
+      "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1990215387",
+      "urn": "soundcloud:tracks:1990215387",
+      "user_id": 1181084425,
+      "visuals": null,
+      "waveform_url": "https://wave.sndcdn.com/4dtZpzM78b7F_m.json",
+      "display_date": "2024-12-19T21:24:36Z",
+      "media": {
+        "transcodings": [
+          {
+            "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:1990215387/6ade1ae0-6b90-4863-b9c6-091e9fdf05b2/stream/hls",
+            "preset": "aac_160k",
+            "duration": 107418,
+            "snipped": false,
+            "format": {
+              "protocol": "hls",
+              "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+            },
+            "quality": "sq",
+            "is_legacy_transcoding": false
+          },
+          {
+            "url": "https://api-v2.soundcloud.com/media/soundcloud:tracks:1990215387/1f4554c5-4ae7-44fc-a1e7-1ec80e1f450a/stream/hls",
+            "preset": "abr_sq",
+            "duration": 107418,
+            "snipped": false,
+            "format": {
+              "protocol": "hls",
+              "mime_type": "audio/mpegurl"
+            },
+            "quality": "sq",
+            "is_legacy_transcoding": false
+          }
+        ]
+      },
+      "station_urn": "soundcloud:system-playlists:track-stations:1990215387",
+      "station_permalink": "track-stations:1990215387",
+      "monetization_model": "NOT_APPLICABLE",
+      "policy": "ALLOW",
+      "user": {
+        "avatar_url": "https://i1.sndcdn.com/avatars-k2BXQIA9Ey74n0gz-9bYetQ-large.jpg",
+        "city": null,
+        "comments_count": 0,
+        "country_code": null,
+        "created_at": null,
+        "description": "",
+        "followers_count": 31206,
+        "followings_count": 0,
+        "first_name": "",
+        "full_name": "",
+        "groups_count": 0,
+        "id": 1181084425,
+        "kind": "user",
+        "last_modified": "2026-07-02T21:22:18Z",
+        "last_name": "",
+        "likes_count": 0,
+        "permalink": "llrhymes",
+        "permalink_url": "https://soundcloud.com/llrhymes",
+        "playlist_count": 20,
+        "reposts_count": null,
+        "track_count": 316,
+        "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A1181084425",
+        "urn": "soundcloud:users:1181084425",
+        "username": "Рифмы и Панчи",
+        "verified": false,
+        "visuals": null
+      }
+    }
+  ],
+  "total_results": 1,
+  "next_href": null,
+  "query_urn": "soundcloud:search-queries:test"
+}

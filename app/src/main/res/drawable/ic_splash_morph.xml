@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animated launch icon: squircle → M3 clover → squircle with a 0–36° lean.
+     Shown by the Android 12+ splash screen instead of the launcher icon, so
+     startup already carries the same morph language as the Compose loader. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash_morph_base">
+    <target
+        android:name="splash_rot"
+        android:animation="@animator/splash_shape_rotate" />
+    <target
+        android:name="splash_shape"
+        android:animation="@animator/splash_shape_morph" />
+</animated-vector>

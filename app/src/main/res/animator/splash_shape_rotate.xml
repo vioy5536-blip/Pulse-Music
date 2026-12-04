@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small lean during the morph, matching the in-app loader's 0–36° tilt. -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="rotation"
+    android:valueFrom="0"
+    android:valueTo="36"
+    android:duration="380"
+    android:interpolator="@android:interpolator/fast_out_slow_in"
+    android:repeatCount="infinite"
+    android:repeatMode="reverse" />

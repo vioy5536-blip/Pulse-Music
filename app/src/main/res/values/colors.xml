@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AMOLED-safe launch background. The resolved theme background can be
+         pure black (AMOLED or a black wallpaper scheme); a dark-grey splash
+         flashed visibly against it, so both now share the same value. -->
+    <color name="splash_background">#FF000000</color>
+
+    <!-- Lavender brand background, paired with the white sound bars in
+         ic_launcher_foreground_mint for the adaptive launcher icon. -->
+    <color name="ic_launcher_background">#FF7C5CBF</color>
+</resources>

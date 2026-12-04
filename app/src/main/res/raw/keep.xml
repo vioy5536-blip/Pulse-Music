@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keep the resources that are looked up by NAME at runtime.
+
+  google-services generates `default_web_client_id` (the OAuth client_type 3
+  Web client ID) into the merged resources, and GoogleCredentialSignIn reads it
+  with Resources.getIdentifier() because R.string.default_web_client_id does
+  not exist when google-services.json is absent. Resource shrinking cannot see
+  that lookup, so `shrinkResources true` dropped the string and the release
+  build reported "Google sign-in needs app/google-services.json with a Web
+  client ID" while the JSON and the plugin were both present.
+
+  Do not remove: without it release builds cannot read the Web client ID.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/default_web_client_id" />
