@@ -21,19 +21,19 @@ jobs:
             task: assembleRelease
             arguments: ''
             output: release/app-release.apk
-            package: com.orbit.music
+            package: com.pulse.music
             min_sdk: '29'
           - variant: universal-uncompressed
             task: assembleRawRelease
             arguments: ''
             output: rawRelease/app-rawRelease.apk
-            package: com.orbit.music
+            package: com.pulse.music
             min_sdk: '29'
           - variant: android7
             task: assembleRelease
             arguments: '-PminSdk=24'
             output: release/app-release.apk
-            package: com.orbit.music
+            package: com.pulse.music
             min_sdk: '24'
           - variant: vivo-origin
             task: assembleRelease
@@ -47,8 +47,8 @@ jobs:
       RELEASE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD || secrets.RELEASE_STORE_PASSWORD }}
       RELEASE_KEY_ALIAS: ${{ secrets.ALIAS || secrets.RELEASE_KEY_ALIAS || 'release_key' }}
       RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD }}
-      ORBIT_LYRICS_TOKEN: ${{ secrets.ORBIT_LYRICS_TOKEN }}
-      ORBIT_LYRICS_URL: ${{ secrets.ORBIT_LYRICS_URL }}
+      PULSE_LYRICS_TOKEN: ${{ secrets.ORBIT_LYRICS_TOKEN }}
+      PULSE_LYRICS_URL: ${{ secrets.ORBIT_LYRICS_URL }}
       EXPECTED_CERT_SHA256: ${{ secrets.EXPECTED_CERT_SHA256 }}
 
     steps:
@@ -69,31 +69,31 @@ jobs:
         if: matrix.variant == 'universal'
         run: >-
           ./gradlew :app:testDebugUnitTest
-          --tests 'com.orbit.music.data.download.YouTubeDownloadResolverTest'
-          --tests 'com.orbit.music.data.download.TrackDownloadTransferTest'
-          --tests 'com.orbit.music.data.download.DownloadPayloadValidationTest'
-          --tests 'com.orbit.music.data.music.AwaitSharedStreamTest'
-          --tests 'com.orbit.music.data.download.ClearAllDownloadsTest'
-          --tests 'com.orbit.music.data.download.AudioRestoreScanTest'
-          --tests 'com.orbit.music.data.download.Mp4FlacRemuxerTest'
-          --tests 'com.orbit.music.data.download.Fmp4IndexBuilderTest'
-          --tests 'com.orbit.music.playback.ChunkedRangeDataSourceTest'
-          --tests 'com.orbit.music.data.music.PlaybackCandidateRaceTest'
-          --tests 'com.orbit.music.data.lyrics.LyricsSanitizerTest'
-          --tests 'com.orbit.music.data.localmusic.LocalMusicLibraryScanTest'
-          --tests 'com.orbit.music.data.playlist.LikedSongsManagerTest'
-          --tests 'com.orbit.music.data.ytmusic.YtLikedSongsSyncTest'
-          --tests 'com.orbit.music.playback.SwapAlignmentTest'
-          --tests 'com.orbit.music.ui.player.ScrollCollapseTrackerTest'
-          --tests 'com.orbit.music.ui.playlist.PlaylistTrackRowsTest'
-          --tests 'com.orbit.music.data.music.YouTubeProbeSelectionTest'
+          --tests 'com.pulse.music.data.download.YouTubeDownloadResolverTest'
+          --tests 'com.pulse.music.data.download.TrackDownloadTransferTest'
+          --tests 'com.pulse.music.data.download.DownloadPayloadValidationTest'
+          --tests 'com.pulse.music.data.music.AwaitSharedStreamTest'
+          --tests 'com.pulse.music.data.download.ClearAllDownloadsTest'
+          --tests 'com.pulse.music.data.download.AudioRestoreScanTest'
+          --tests 'com.pulse.music.data.download.Mp4FlacRemuxerTest'
+          --tests 'com.pulse.music.data.download.Fmp4IndexBuilderTest'
+          --tests 'com.pulse.music.playback.ChunkedRangeDataSourceTest'
+          --tests 'com.pulse.music.data.music.PlaybackCandidateRaceTest'
+          --tests 'com.pulse.music.data.lyrics.LyricsSanitizerTest'
+          --tests 'com.pulse.music.data.localmusic.LocalMusicLibraryScanTest'
+          --tests 'com.pulse.music.data.playlist.LikedSongsManagerTest'
+          --tests 'com.pulse.music.data.ytmusic.YtLikedSongsSyncTest'
+          --tests 'com.pulse.music.playback.SwapAlignmentTest'
+          --tests 'com.pulse.music.ui.player.ScrollCollapseTrackerTest'
+          --tests 'com.pulse.music.ui.playlist.PlaylistTrackRowsTest'
+          --tests 'com.pulse.music.data.music.YouTubeProbeSelectionTest'
           --stacktrace
 
       - name: Upload regression test results
         if: ${{ always() && matrix.variant == 'universal' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Orbit-Music-v5.2.1-regression-test-results
+          name: Pulse-Music-v5.2.1-regression-test-results
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
@@ -115,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p final_apk
-          APK="final_apk/Orbit-${VARIANT}-v5.2.1.apk"
+          APK="final_apk/Pulse-${VARIANT}-v5.2.1.apk"
           cp "app/build/outputs/apk/${APK_OUTPUT}" "$APK"
           SDKROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           BUILD_TOOLS=$(find "$SDKROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
@@ -138,7 +138,7 @@ jobs:
       - name: Upload verified APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Orbit-Music-v5.2.1-${{ matrix.variant }}-verified
+          name: Pulse-Music-v5.2.1-${{ matrix.variant }}-verified
           path: final_apk/*.apk
           if-no-files-found: error
           compression-level: 0
@@ -151,7 +151,7 @@ jobs:
       - name: Download four verified APKs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: Orbit-Music-v5.2.1-*-verified
+          pattern: Pulse-Music-v5.2.1-*-verified
           merge-multiple: true
           path: final_apk
 
@@ -167,7 +167,7 @@ jobs:
       - name: Upload complete release assets
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Orbit-Music-v5.2.1-release-assets
+          name: Pulse-Music-v5.2.1-release-assets
           path: final_apk/*
           if-no-files-found: error
           compression-level: 0

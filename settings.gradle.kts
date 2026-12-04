@@ -35,6 +35,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Orbit Music"
+rootProject.name = "Pulse Music"
 include(":app")
 include(":audio:decent-usb-audio-driver")

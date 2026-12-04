@@ -9,7 +9,7 @@
 
 #include "ParametricEq.h"
 
-namespace orbit::audio {
+namespace pulse::audio {
 
 class DspProcessor final {
 public:
@@ -231,4 +231,4 @@ private:
     void applyClarityTrim(std::size_t stage, float trimDb) noexcept;
 };
 
-}  // namespace orbit::audio
+}  // namespace pulse::audio

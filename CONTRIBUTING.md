@@ -1,6 +1,6 @@
-# Contributing to Orbit Music
+# Contributing to Pulse Music
 
-Thank you for your interest in contributing to Orbit Music. This document outlines the development workflow, code standards, and submission guidelines.
+Thank you for your interest in contributing to Pulse Music. This document outlines the development workflow, code standards, and submission guidelines.
 
 ## Code of Conduct
 
@@ -16,8 +16,8 @@ All contributors are expected to adhere to the [Code of Conduct](CODE_OF_CONDUCT
 
 ### Cloning the Repository
 ```bash
-git clone https://github.com/pushistoe/Orbit-Music.git
-cd Orbit-Music
+git clone https://github.com/vioy5536-blip/Pulse-Music.git
+cd Pulse-Music
 ```
 
 ### Community & Questions
@@ -33,7 +33,7 @@ cp .env.example .env
 
 ## Architecture Overview
 
-Orbit Music is built using modern Android architecture patterns:
+Pulse Music is built using modern Android architecture patterns:
 * **UI Layer:** Jetpack Compose, Material 3, Navigation Compose.
 * **Audio Engine:** ExoPlayer / Media3 with Jellyfin FFmpeg software decoders and custom C++ DSP processing (`AudioEngine.cpp`).
 * **Dependency Injection:** Dagger Hilt.

@@ -1,5 +1,5 @@
 /**
- * SecretsBridge.cpp — Native secret vault for Orbit.
+ * SecretsBridge.cpp — Native secret vault for Pulse.
  *
  * Build-time secret injection writes `SecretsBridge_generated.h` (gitignored)
  * bound to the signing certificate's SHA-256 digest.
@@ -8,7 +8,7 @@
  *   - Secret encrypted at build time using a keystream derived from the
  *     signing certificate's SHA-256 fingerprint + salt, split into XOR fragments.
  *   - Raw secret never enters Java bytecode / DEX; signing runs in native C++.
- *   - Package allowlist (`com.orbit.music` and `com.tencent.qqmusic` for vivo)
+ *   - Package allowlist (`com.pulse.music` and `com.tencent.qqmusic` for vivo)
  *     and signing certificate SHA-256 verification.
  *   - TracerPid anti-debugging enforced on non-debuggable builds.
  *   - Volatile stack scrubbing of secret buffers immediately after HMAC.
@@ -235,7 +235,7 @@ static bool verifyCallerSignature(JNIEnv* env, jobject context, uint8_t outCertS
         }
     } else {
         // Fallback key for placeholder dev builds
-        static const char devFallback[] = "ORBIT_DEV_FALLBACK_KEY";
+        static const char devFallback[] = "PULSE_DEV_FALLBACK_KEY";
         auto devHash = crypto::sha256(reinterpret_cast<const uint8_t*>(devFallback), sizeof(devFallback) - 1);
         std::memcpy(outCertSha256, devHash.data(), 32);
         return true;
@@ -404,7 +404,7 @@ static size_t reconstructClientSecret(
 }  // namespace
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_orbit_music_data_lossless_NativeSecrets_nativeSignAddonRequest(
+Java_com_pulse_music_data_lossless_NativeSecrets_nativeSignAddonRequest(
     JNIEnv* env,
     jclass,
     jobject context,

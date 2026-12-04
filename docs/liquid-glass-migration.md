@@ -47,13 +47,13 @@ Paths below are relative to the project root.
 | Files | Change |
 | --- | --- |
 | `gradle/libs.versions.toml`, `gradle.properties`, `gradle/wrapper/gradle-wrapper.properties`, `app/build.gradle.kts` | Required published dependency/toolchain compatibility. |
-| `app/src/main/java/com/orbit/music/ui/theme/LiquidGlass.kt` | Shared Kyant effects, API guards, fallback, artwork blur; removes painted refraction and catch-all handling. |
-| `app/src/main/java/com/orbit/music/ui/theme/Theme.kt`, `app/src/main/java/com/orbit/music/ui/navigation/NavGraph.kt` | Background sibling ownership; removes enclosing NavHost capture. |
-| `app/src/main/java/com/orbit/music/ui/common/LiquidGlassCard.kt` | Glass, clipping and tint order. |
-| `app/src/main/java/com/orbit/music/ui/player/PlayerHost.kt`, `app/src/main/java/com/orbit/music/ui/player/LyricsView.kt`, `app/src/main/java/com/orbit/music/ui/player/ModernLyricsView.kt` | Kyant artwork blur and existing translucent lyrics controls. |
-| `app/src/main/java/com/orbit/music/ui/artist/ArtistDetailScreen.kt`, `app/src/main/java/com/orbit/music/ui/album/AlbumDetailScreen.kt`, `app/src/main/java/com/orbit/music/ui/playlist/PlaylistDetailScreen.kt` | Shared screen captures and detail glass surfaces. |
-| `app/src/main/java/com/orbit/music/ui/feed/FeedScreen.kt`, `app/src/main/java/com/orbit/music/ui/home/HomeScreen.kt`, `app/src/main/java/com/orbit/music/ui/home/FriendProfileScreen.kt` | Remaining translucent buttons and statistic pills. Existing unrelated feed edits were preserved. |
-| `app/src/main/java/com/orbit/music/ui/settings/SettingsScreen.kt`, `app/src/main/java/com/orbit/music/ui/settings/DownloadsScreen.kt` | Lyrics sheet, sheet controls, active download card. |
+| `app/src/main/java/com/pulse/music/ui/theme/LiquidGlass.kt` | Shared Kyant effects, API guards, fallback, artwork blur; removes painted refraction and catch-all handling. |
+| `app/src/main/java/com/pulse/music/ui/theme/Theme.kt`, `app/src/main/java/com/pulse/music/ui/navigation/NavGraph.kt` | Background sibling ownership; removes enclosing NavHost capture. |
+| `app/src/main/java/com/pulse/music/ui/common/LiquidGlassCard.kt` | Glass, clipping and tint order. |
+| `app/src/main/java/com/pulse/music/ui/player/PlayerHost.kt`, `app/src/main/java/com/pulse/music/ui/player/LyricsView.kt`, `app/src/main/java/com/pulse/music/ui/player/ModernLyricsView.kt` | Kyant artwork blur and existing translucent lyrics controls. |
+| `app/src/main/java/com/pulse/music/ui/artist/ArtistDetailScreen.kt`, `app/src/main/java/com/pulse/music/ui/album/AlbumDetailScreen.kt`, `app/src/main/java/com/pulse/music/ui/playlist/PlaylistDetailScreen.kt` | Shared screen captures and detail glass surfaces. |
+| `app/src/main/java/com/pulse/music/ui/feed/FeedScreen.kt`, `app/src/main/java/com/pulse/music/ui/home/HomeScreen.kt`, `app/src/main/java/com/pulse/music/ui/home/FriendProfileScreen.kt` | Remaining translucent buttons and statistic pills. Existing unrelated feed edits were preserved. |
+| `app/src/main/java/com/pulse/music/ui/settings/SettingsScreen.kt`, `app/src/main/java/com/pulse/music/ui/settings/DownloadsScreen.kt` | Lyrics sheet, sheet controls, active download card. |
 | `docs/liquid-glass-migration.md` | Dependency evidence, capture ownership, compatibility and validation limits. |
 
 Only source inspection, published metadata/source reading, edits, and diff review were performed. No Gradle invocation, build, test, lint, dependency refresh, installation, APK generation or runtime testing was performed. Toolchain resolution/compilation, visual fidelity and device behavior remain unverified.

@@ -9,17 +9,17 @@
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
 
 # JNI exports use the Kotlin class and method names verbatim.
--keep class com.orbit.music.playback.NativeAudioEngine { *; }
--keep class com.orbit.music.data.lossless.NativeSecrets { *; }
+-keep class com.pulse.music.playback.NativeAudioEngine { *; }
+-keep class com.pulse.music.data.lossless.NativeSecrets { *; }
 
 # kotlinx.serialization: keep generated serializers and Serializable models
--keepclassmembers class com.orbit.music.** {
+-keepclassmembers class com.pulse.music.** {
     *** Companion;
 }
--keepclasseswithmembers class com.orbit.music.** {
+-keepclasseswithmembers class com.pulse.music.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.orbit.music.**$$serializer { *; }
+-keep,includedescriptorclasses class com.pulse.music.**$$serializer { *; }
 -keepclassmembers @kotlinx.serialization.Serializable class * {
     *** Companion;
     kotlinx.serialization.KSerializer serializer(...);
@@ -41,7 +41,7 @@
 -keep class * extends androidx.glance.appwidget.action.ActionCallback { *; }
 -keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
 -keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
--keep class com.orbit.music.widget.** { *; }
+-keep class com.pulse.music.widget.** { *; }
 
 # NewPipe's YouTube extractor loads service implementations and its
 # JavaScript deobfuscation engine dynamically.
@@ -88,13 +88,13 @@
 # Keep all InnerTube Search, Browse, and Music JSON data models
 -keep @androidx.annotation.Keep class * { *; }
 -keepclassmembers @androidx.annotation.Keep class * { *; }
--keep class com.orbit.music.data.music.** { *; }
--keepclassmembers class com.orbit.music.data.music.** { *; }
--keep class com.orbit.music.data.podcast.** { *; }
--keepclassmembers class com.orbit.music.data.podcast.** { *; }
+-keep class com.pulse.music.data.music.** { *; }
+-keepclassmembers class com.pulse.music.data.music.** { *; }
+-keep class com.pulse.music.data.podcast.** { *; }
+-keepclassmembers class com.pulse.music.data.podcast.** { *; }
 
 
-# Shrink and optimize, but do not rename classes/members. Orbit is open
+# Shrink and optimize, but do not rename classes/members. Pulse is open
 # source, so renaming hides nothing, and the scrambled single-letter names
 # (a.b.c) are what Huorong's static TrojanDropper/Android.Agent heuristic
 # matched: the unobfuscated rawRelease build of the same code scans clean.

@@ -106,8 +106,8 @@
     <string name="settings_app_icon_sub">Biểu tượng xanh bạc hà với các vạch âm thanh trắng</string>
     <string name="app_icon_default">Pulse Music</string>
     <string name="app_icon_default_sub">Biểu tượng xanh bạc hà với các vạch âm thanh trắng</string>
-    <string name="settings_orbit_theme">Chủ đề đặc trưng Pulse Music</string>
-    <string name="settings_orbit_theme_sub">Bảng màu logo riêng • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_pulse_theme">Chủ đề đặc trưng Pulse Music</string>
+    <string name="settings_pulse_theme_sub">Bảng màu logo riêng • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">Chế độ AMOLED</string>
     <string name="settings_amoled_sub">Nền đen tuyền (chỉ ở chế độ tối)</string>
     <string name="settings_dynamic_color">Màu động</string>

@@ -5,7 +5,7 @@
 #include <mutex>
 #include <vector>
 
-namespace orbit::audio {
+namespace pulse::audio {
 namespace {
 
 constexpr double kPi = 3.1415926535897932384626433832795;
@@ -824,4 +824,4 @@ void DspProcessor::Crossfeed::configure(
     clear();
 }
 
-}  // namespace orbit::audio
+}  // namespace pulse::audio

@@ -195,7 +195,7 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
 }
 
 android {
-    namespace = "com.orbit.music"
+    namespace = "com.pulse.music"
     compileSdk = 37
 
     val localProps = Properties().apply {
@@ -264,10 +264,10 @@ android {
             }
         }
 
-        val orbitLyricsToken = resolveSecret("ORBIT_LYRICS_TOKEN")
-        val orbitLyricsUrl = resolveSecret("ORBIT_LYRICS_URL")
-        buildConfigField("String", "ORBIT_LYRICS_TOKEN", "\"$orbitLyricsToken\"")
-        buildConfigField("String", "ORBIT_LYRICS_URL", "\"$orbitLyricsUrl\"")
+        val pulseLyricsToken = resolveSecret("PULSE_LYRICS_TOKEN")
+        val pulseLyricsUrl = resolveSecret("PULSE_LYRICS_URL")
+        buildConfigField("String", "PULSE_LYRICS_TOKEN", "\"$pulseLyricsToken\"")
+        buildConfigField("String", "PULSE_LYRICS_URL", "\"$pulseLyricsUrl\"")
 
         // Optional Spotify app credentials for Web API search. They are read
         // from env/local.properties/.env and embedded as public build config.
@@ -528,7 +528,7 @@ dependencies {
     // Pinned to the same 1.2.1 line as exoplayer/hls to avoid binary mismatch.
     implementation("androidx.media3:media3-exoplayer-dash:1.2.1")
     // MediaBrowserServiceCompat/MediaSessionCompat bridge used by Android
-    // Auto to browse the Orbit library and control the same player.
+    // Auto to browse the Pulse library and control the same player.
     implementation("androidx.media:media:1.7.0")
 
     // GPLv3 Media3-matched FFmpeg software decoder (distribution must comply).

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/orbit_banner.png" alt="Orbit Music Banner" width="100%" style="border-radius: 16px;" />
-
-<h1>Orbit Music</h1>
+<h1>Pulse Music</h1>
 
 **Simple Android YouTube Music client with Material UI, Liquid Glass, Bit-Perfect playback, Automix, Lossless addons & advanced audiophile features.**
+
+**By [@pushistoe](https://github.com/pushistoe)**
 
 </div>
 
@@ -15,9 +15,9 @@
 
 ## Overview
 
-Orbit Music is a fast, native YouTube Music client for Android that looks great and sounds even better. Built with Material 3 Expressive and Liquid Glass UI, it gives you a clean, fluid design that adapts to your music.
+Pulse Music is a fast, native YouTube Music client for Android that looks great and sounds even better. Built with Material 3 Expressive and Liquid Glass UI, it gives you a clean, fluid design that adapts to your music.
 
-For audio lovers, Orbit Music packs Bit-Perfect USB DAC output, Lossless FLAC addon support, AutoEQ headphone presets with parametric EQ, smooth Automix transitions, Spotify Canvas & integration, and real-time synced lyrics, all in a lightweight app.
+For audio lovers, Pulse Music packs Bit-Perfect USB DAC output, Lossless FLAC addon support, AutoEQ headphone presets with parametric EQ, smooth Automix transitions, Spotify Canvas & integration, and real-time synced lyrics, all in a lightweight app.
 
 ---
 
@@ -103,15 +103,14 @@ For audio lovers, Orbit Music packs Bit-Perfect USB DAC output, Lossless FLAC ad
 
 ### Installation
 
-[![Download APK](https://img.shields.io/badge/Download-Latest_APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-universal-v5.2.1.apk)
+[![Download APK](https://img.shields.io/badge/Download-Latest_APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/vioy5536-blip/Pulse-Music/releases)
 
-**[⬇ Orbit Music v5.2.1 — Universal APK](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-universal-v5.2.1.apk)** — **the recommended build for most devices** (Android 10+). R8-optimized, works on all modern phones and tablets.
+APKs are published on the [releases page](https://github.com/vioy5536-blip/Pulse-Music/releases) after every tagged build.
 
-**Other variants** (same app, different packaging — see the [release page](https://github.com/pushistoe/Orbit-Music/releases/tag/5.2.1) for details):
-1. **[Universal](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-universal-v5.2.1.apk)** — Android 10+ · recommended · smallest download with full optimizations
-2. **[Universal Uncompressed](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-v5.2.1-universal-uncompressed.apk)** — Android 10+ · raw unminified build for debugging and custom firmware
-3. **[Android 7 Legacy](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-v5.2.1-android7.apk)** — Android 7.0 – 9.0 · compressed native libraries for older package managers
-4. **[vivo Origin](https://github.com/pushistoe/Orbit-Music/releases/download/5.2.1/Orbit-Music-v5.2.1-vivo-origin.apk)** — vivo OriginOS only · allowlisted package for Origin Island & music widget
+- **Universal** — Android 10+ · recommended · smallest download with full optimizations
+- **Universal Uncompressed** — Android 10+ · raw unminified build for debugging and custom firmware
+- **Android 7 Legacy** — Android 7.0 – 9.0 · compressed native libraries for older package managers
+- **vivo Origin** — vivo OriginOS only · allowlisted package for Origin Island & music widget
 
 ### Quick Setup
 
@@ -134,8 +133,8 @@ For audio lovers, Orbit Music packs Bit-Perfect USB DAC output, Lossless FLAC ad
 
 ```bash
 # Clone the repository
-git clone https://github.com/pushistoe/Orbit-Music.git
-cd Orbit Music
+git clone https://github.com/vioy5536-blip/Pulse-Music.git
+cd Pulse-Music
 
 # Build the release APK
 ./gradlew assembleRelease
@@ -151,7 +150,7 @@ cd Orbit Music
 
 ## Support the Project
 
-If Orbit Music has been useful to you, consider supporting its development.
+If Pulse Music has been useful to you, consider supporting its development.
 
 <div align="left">
   <table style="margin: 0 auto; border-collapse: collapse; border: none;">
@@ -172,7 +171,7 @@ If Orbit Music has been useful to you, consider supporting its development.
 
 ## Acknowledgements
 
-Orbit Music is made possible thanks to these open-source projects:
+Pulse Music is made possible thanks to these open-source projects:
 
 - **[Metrolist](https://github.com/MetrolistGroup/Metrolist)** — InnerTubeX & stream resolving
 - **[SimpMusic](https://github.com/maxrave-dev/SimpMusic)** — Canvas extraction & Liquid Glass inspiration
@@ -188,8 +187,8 @@ Orbit Music is made possible thanks to these open-source projects:
 
 ## Disclaimer
 
-Orbit Music is an open-source, non-commercial application developed strictly for educational and research purposes.
+Pulse Music is an open-source, non-commercial application developed strictly for educational and research purposes.
 
 - **No Affiliation:** This project is not affiliated with, funded, authorized, endorsed by, or in any way associated with Google LLC, YouTube, YouTube Music, Spotify, Apple Inc., Last.fm, or any of their subsidiaries.
-- **Content Delivery:** Orbit Music does not host, store on private servers, or distribute copyrighted media. All playback streams and metadata are resolved directly from public endpoints.
+- **Content Delivery:** Pulse Music does not host, store on private servers, or distribute copyrighted media. All playback streams and metadata are resolved directly from public endpoints.
 - **Trademarks:** All product names, logos, trademarks, and registered trademarks belong to their respective owners.

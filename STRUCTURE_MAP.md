@@ -1,17 +1,17 @@
-# Orbit Project Structure Map
+# Pulse Project Structure Map
 
 ## 1. Gradle Modules / Root Folders
 
 | Module | Path | Purpose |
 |--------|------|---------|
-| **`:app`** | `app/` | Main Android application (com.orbit.music). Contains all UI, data, playback, and DI logic. |
+| **`:app`** | `app/` | Main Android application (com.pulse.music). Contains all UI, data, playback, and DI logic. |
 | **`:audio:decent-usb-audio-driver`** | `audio/decent-usb-audio-driver/` | C++/CMake USB audio driver library (`com.decent.usbaudio`). Provides bit-perfect USB DAC exclusive output. Built with native C++ code (JNI). |
 
 **Root `settings.gradle.kts`** includes only these two modules. Additional plugin dependencies are resolved via `pluginManagement` (Hilt, R8, etc.) and `dependencyResolutionManagement` (Google, Central, JitPack).
 
 ---
 
-## 2. Main Application Module (`com.orbit.music`)
+## 2. Main Application Module (`com.pulse.music`)
 
 ### 2a. Themes, Colors, Material You & Liquid Glass
 
@@ -22,7 +22,7 @@
 | `libs.kyant.shapes` | Custom Compose shapes for rounded corners, pill indicators, etc. |
 | `libs.fletchmckee.liquid` | Fletchmckee's Liquid Glass library — additional Liquid UI effects. |
 | `ui/theme/ExpressivePillShape.kt` | `ExpressivePillShape` used in About screen and other surfaces. |
-| `app/src/main/res/values/themes.xml` | XML-style themes: `Theme.OrbitMusic`, `ThemeOverlay.OrbitMusic.BottomSheetDialog`, `Theme.OrbitMusic.Splash`. Parent: `Theme.Material3.DayNight.NoActionBar`. |
+| `app/src/main/res/values/themes.xml` | XML-style themes: `Theme.PulseMusic`, `ThemeOverlay.PulseMusic.BottomSheetDialog`, `Theme.PulseMusic.Splash`. Parent: `Theme.Material3.DayNight.NoActionBar`. |
 | `compose_compiler_config.conf` | Compiler stability configuration file. |
 
 ### 2b. Navigation, Main Screen, Search, Library & Settings
@@ -31,7 +31,7 @@
 |-------------|-------------|
 | `ui/navigation/NavGraph.kt` | Navigation Compose graph — defines all screen routes. |
 | `ui/navigation/Screen.kt` | `Screen` enum / route definitions used by the nav graph. |
-| `ui/shell/MainShell.kt` | Hosts 3-tab `HorizontalPager`: <br>• `FEED` → `FeedScreen` <br>• `STATS` → `HomeScreen` <br>• `PLAYLISTS` → `PlaylistScreen` <br>Also wraps `OrbitNavHost` inside the mini/full player overlay `PlayerHost`. |
+| `ui/shell/MainShell.kt` | Hosts 3-tab `HorizontalPager`: <br>• `FEED` → `FeedScreen` <br>• `STATS` → `HomeScreen` <br>• `PLAYLISTS` → `PlaylistScreen` <br>Also wraps `PulseNavHost` inside the mini/full player overlay `PlayerHost`. |
 | `ui/home/` | Home screen (`HomeScreen`, `HomeViewModel`, etc.). |
 | `ui/feed/` | Feed screen (`FeedScreen`, related ViewModels). |
 | `ui/playlist/` | Playlist screen and detail views. |
@@ -57,16 +57,16 @@
 
 | Folder/File | Description |
 |-------------|-------------|
-| `app/src/main/res/values/strings.xml` | **Central strings file** — contains `app_name`, `about_made_by`, all UI strings, and their translations (ru, en, es, zh, vi, it, de, pt, tr, etc.). Key strings: <br>• `R.string.app_name` → "Orbit Music" <br>• `R.string.about_made_by` → "By @pushistoe" <br>• `R.string.details_about` → "About" |
+| `app/src/main/res/values/strings.xml` | **Central strings file** — contains `app_name`, `about_made_by`, all UI strings, and their translations (ru, en, es, zh, vi, it, de, pt, tr, etc.). Key strings: <br>• `R.string.app_name` → "Pulse Music" <br>• `R.string.about_made_by` → "By @pushistoe" <br>• `R.string.details_about` → "About" |
 | `app/src/main/res/values/themes.xml` | XML theme items (see above). |
 | `app/src/main/res/mipmap-*/` | Adaptive launcher icon layers (foreground + background). |
-| `app/build.gradle.kts` | **Build configuration**: <br>• `versionCode = 1`, `versionName = "BETA 1.0.0"` <br>• `applicationId = "com.orbit.music"` (or `com.tencent.qqmusic` if `-PvivoOrigin=true`) <br>• `minSdk` / `targetSdk` <br>• Signing configs (release vs debug) <br>• ProGuard / R8 rules <br>• Dependency versions |
+| `app/build.gradle.kts` | **Build configuration**: <br>• `versionCode = 1`, `versionName = "BETA 1.0.0"` <br>• `applicationId = "com.pulse.music"` (or `com.tencent.qqmusic` if `-PvivoOrigin=true`) <br>• `minSdk` / `targetSdk` <br>• Signing configs (release vs debug) <br>• ProGuard / R8 rules <br>• Dependency versions |
 | `gradle.properties` | **Signing credentials** (no hardcoded passwords): <br>• `RELEASE_STORE_FILE=release.keystore` <br>• `RELEASE_KEY_ALIAS=release_key` <br>• Passwords read from environment / `.env` / gradle properties via `resolveSecret()` <br>• Debug signing uses Android SDK default; release fails if no key provided (intentional). |
 | `local.properties` | Local SDK path, ndk path, and optional `RELEASE_STORE_FILE` override. |
-| `.env.example` | Template for local development: <br>• `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` <br>• `ORBIT_LYRICS_TOKEN`, `ORBIT_LYRICS_URL` |
+| `.env.example` | Template for local development: <br>• `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` <br>• `PULSE_LYRICS_TOKEN`, `PULSE_LYRICS_URL` |
 | `proguard-rules.pro` / `r8-rules.pro` | Keeping rules for Hilt, Compose, OkHttp, InnerTubeX, etc. |
 
-### 2e. Key Java/Kotlin Packages (under `com/orbit/music`)
+### 2e. Key Java/Kotlin Packages (under `com/pulse/music`)
 
 | Package | Primary Responsibility |
 |---------|------------------------|
@@ -87,16 +87,16 @@
 | Location | What's Found |
 |----------|--------------|
 | **`app/src/main/res/values/strings.xml:258`** | `about_made_by` = `"By @pushistoe"` <br>Translated in: `values-vi` (`"Được tạo bởi @pushistoe"`), `values-it` (`"Creato da @pushistoe"`). |
-| **`app/src/main/res/values/themes.xml`** | Theme names: `Theme.OrbitMusic`, `ThemeOverlay.OrbitMusic.BottomSheetDialog`, `Theme.OrbitMusic.Splash`. |
-| **`app/build.gradle.kts`** | `versionCode = 1`, `versionName = "BETA 1.0.0"`, `applicationId = "com.orbit.music"` (or `com.tencent.qqmusic` for the vivo variant), `namespace = "com.orbit.music"`. |
+| **`app/src/main/res/values/themes.xml`** | Theme names: `Theme.PulseMusic`, `ThemeOverlay.PulseMusic.BottomSheetDialog`, `Theme.PulseMusic.Splash`. |
+| **`app/build.gradle.kts`** | `versionCode = 1`, `versionName = "BETA 1.0.0"`, `applicationId = "com.pulse.music"` (or `com.tencent.qqmusic` for the vivo variant), `namespace = "com.pulse.music"`. |
 | **`gradle.properties`** | `RELEASE_STORE_FILE=release.keystore`, `RELEASE_KEY_ALIAS=release_key`. |
-| **`README.md`** | Release badges & download links: `github.com/pushistoe/Orbit-Music/releases/download/...`. Sponsor badge: `github.com/sponsors/pushistoe`. Git clone: `github.com/pushistoe/Orbit-Music`. |
-| **`CONTRIBUTING.md`** | `git clone https://github.com/pushistoe/Orbit-Music.git`. |
-| **`.github/ISSUE_TEMPLATE/config.yml`** | Community links; discussions point at `pushistoe/Orbit-Music`. |
+| **`README.md`** | Release badges & download links: `github.com/vioy5536-blip/Pulse-Music/releases/download/...`. Sponsor badge: `github.com/sponsors/pushistoe`. Git clone: `github.com/vioy5536-blip/Pulse-Music`. |
+| **`CONTRIBUTING.md`** | `git clone https://github.com/vioy5536-blip/Pulse-Music.git`. |
+| **`.github/ISSUE_TEMPLATE/config.yml`** | Community links; discussions point at `vioy5536-blip/Pulse-Music`. |
 | **`.github/FUNDING.yml`** | `github: [pushistoe]`. |
-| **`AGENTS.md`** | Project-wide references: "Orbit Music is a native Android YouTube Music client... version `5.2.1` / code `33`". |
-| **`settings.gradle.kts`** | `rootProject.name = "Orbit Music"`. |
-| **Package name** | `com.orbit.music` — appears in every Kotlin/Java source file; changing it would break the entire codebase. |
+| **`AGENTS.md`** | Project-wide references: "Pulse Music is a native Android YouTube Music client... version `5.2.1` / code `33`". |
+| **`settings.gradle.kts`** | `rootProject.name = "Pulse Music"`. |
+| **Package name** | `com.pulse.music` — appears in every Kotlin/Java source file; changing it would break the entire codebase. |
 
 ---
 
@@ -106,7 +106,7 @@
 |---------------|-------|
 | **Update app version (versionCode / versionName)** | `app/build.gradle.kts` → `defaultConfig { versionCode 1, versionName "BETA 1.0.0" }` |
 | **Change "By @pushistoe" text** | `app/src/main/res/values/strings.xml` → `<string name="about_made_by">...</string>` <br>Also translate in `values-vi/`, `values-it/`, etc. |
-| **Change applicationId / package name** | **Do NOT change** without massive refactor. It's `com.orbit.music` in `build.gradle.kts` and every source file. Changing it breaks all imports, Hilt, AndroidManifest, etc. |
+| **Change applicationId / package name** | **Do NOT change** without massive refactor. It's `com.pulse.music` in `build.gradle.kts` and every source file. Changing it breaks all imports, Hilt, AndroidManifest, etc. |
 | **Update release signing (keystore path / passwords)** | `gradle.properties` → add `RELEASE_STORE_FILE`, `RELEASE_KEY_ALIAS`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD`. <br>Or set env vars: `RELEASE_STORE_FILE`, etc. <br>Or create `.env` file alongside `.env.example`. <br>Config read via `resolveSecret()` in `app/build.gradle.kts`. |
 | **Add/remove a UI screen / feature** | Navigate to `ui/` for Compose screens, `data/` for repository/logic, `playback/` for audio. |
 | **Change Liquid Glass / Material You theme** | `ui/theme/` → `ExpressivePillShape.kt`, `MaterialTheme.kt`, and the Kyant/Fetchmckee library versions in `build.gradle.kts` dependencies. |

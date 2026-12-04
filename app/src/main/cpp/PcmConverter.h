@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace orbit::audio {
+namespace pulse::audio {
 
 enum class PcmFormat : std::int32_t {
     Int16 = 0,
@@ -137,4 +137,4 @@ public:
     }
 };
 
-}  // namespace orbit::audio
+}  // namespace pulse::audio

@@ -74,7 +74,7 @@ app/src/main/cpp/SecretsBridge_generated.h
 
 
 # Addon service & credentials (never commit)
-orbit-addon-service/
+pulse-addon-service/
 *.zip
 credentials_backup*
 
@@ -82,10 +82,10 @@ credentials_backup*
 .worktrees/
 
 # Standalone Telemetry Repository (separated to standalone telemetry repo)
-orbit-live/
+pulse-live/
 
 # Standalone Jam Sync Repository (separated to standalone jam-sync repo)
-orbit-jam/
+pulse-jam/
 
 # Superpowers artifacts and documentation
 docs/superpowers/

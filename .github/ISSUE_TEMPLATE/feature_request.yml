@@ -1,12 +1,12 @@
 name: Feature Request
-description: Suggest a new feature or improvement for Orbit
+description: Suggest a new feature or improvement for Pulse
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for suggesting improvements to Orbit.
+        Thank you for suggesting improvements to Pulse.
   - type: textarea
     id: problem
     attributes:

@@ -149,8 +149,8 @@
     <string name="settings_app_icon_sub">Lavender icon with white sound bars</string>
     <string name="app_icon_default">Pulse Music</string>
     <string name="app_icon_default_sub">Lavender icon with white sound bars</string>
-    <string name="settings_orbit_theme">Pulse Music Signature Theme</string>
-    <string name="settings_orbit_theme_sub">Bespoke palette • Soft lavender &amp; deep violet</string>
+    <string name="settings_pulse_theme">Pulse Music Signature Theme</string>
+    <string name="settings_pulse_theme_sub">Bespoke palette • Soft lavender &amp; deep violet</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_dynamic_color">Dynamic Color</string>

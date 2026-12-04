@@ -1,0 +1,211 @@
+package com.pulse.music.ui.theme
+
+import android.app.Activity
+import android.content.res.Configuration
+import android.os.Build
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.animation.core.snap
+import kotlinx.coroutines.delay
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import com.pulse.music.data.repository.ThemeUiState
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.pulse.music.data.local.NavBarStyle
+import com.pulse.music.data.local.ThemeMode
+
+/** Shared composition local indicating whether the active theme is dark mode. */
+val LocalIsDarkTheme = staticCompositionLocalOf { true }
+/** Last resolved launch background, available before DataStore emits. */
+val LocalStartupBackgroundColor = staticCompositionLocalOf { Color(0xFF0C0C0E) }
+/** True when the Nothing preset is active; gates its dot-matrix chrome. */
+val LocalNothingUi = compositionLocalOf { false }
+/** Shape/material of the bottom navigation, chosen in Settings > Appearance. */
+val LocalNavBarStyle = compositionLocalOf { NavBarStyle.LIQUID_GLASS }
+/** Shared composition local indicating whether bottom navigation tabs are hidden. */
+val LocalHideNavTabs = staticCompositionLocalOf { false }
+/** Settings "Use Bold Font": every text, lyrics included, drawn heavier. */
+val LocalUseBoldFont = staticCompositionLocalOf { false }
+
+/** Swallows every haptic request; provided app-wide when Settings > Haptic Feedback is off. */
+private object SilentHapticFeedback : HapticFeedback {
+    override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
+}
+
+private const val THEME_TRANSITION_MS = 600
+
+/** Launch-time colour changes snap; the glide only starts once the UI is up. */
+private const val THEME_SETTLE_MS = 1_200L
+
+@Composable
+private fun animateColorScheme(target: ColorScheme, animate: Boolean): ColorScheme {
+    // Snapping (instead of a 600 ms glide) while the app is still resolving its
+    // stored theme avoids invalidating the entire tree — every screen reads
+    // MaterialTheme.colorScheme — on each frame of the launch.
+    val spec = if (animate) tween<Color>(THEME_TRANSITION_MS) else snap()
+    @Composable
+    fun a(color: Color) = animateColorAsState(color, spec, label = "themeColor").value
+    return target.copy(
+        primary = a(target.primary),
+        onPrimary = a(target.onPrimary),
+        primaryContainer = a(target.primaryContainer),
+        onPrimaryContainer = a(target.onPrimaryContainer),
+        inversePrimary = a(target.inversePrimary),
+        secondary = a(target.secondary),
+        onSecondary = a(target.onSecondary),
+        secondaryContainer = a(target.secondaryContainer),
+        onSecondaryContainer = a(target.onSecondaryContainer),
+        tertiary = a(target.tertiary),
+        onTertiary = a(target.onTertiary),
+        tertiaryContainer = a(target.tertiaryContainer),
+        onTertiaryContainer = a(target.onTertiaryContainer),
+        background = a(target.background),
+        onBackground = a(target.onBackground),
+        surface = a(target.surface),
+        onSurface = a(target.onSurface),
+        surfaceVariant = a(target.surfaceVariant),
+        onSurfaceVariant = a(target.onSurfaceVariant),
+        surfaceTint = a(target.surfaceTint),
+        surfaceContainerLowest = a(target.surfaceContainerLowest),
+        surfaceContainerLow = a(target.surfaceContainerLow),
+        surfaceContainer = a(target.surfaceContainer),
+        surfaceContainerHigh = a(target.surfaceContainerHigh),
+        surfaceContainerHighest = a(target.surfaceContainerHighest),
+        outline = a(target.outline),
+        outlineVariant = a(target.outlineVariant),
+    )
+}
+
+/**
+ * Wraps the whole app. Supports System Default, Light, and Dark modes.
+ * Kyant0 Backdrop captures underlying content into a hardware-accelerated layer
+ * shared app-wide; screens add their own sibling sources for local content
+ * (nav bar, player, headers).
+ */
+@Composable
+fun PulseTheme(
+    themeState: ThemeUiState,
+    content: @Composable () -> Unit,
+) {
+    val isSystemDark = isSystemInDarkTheme()
+    val isDark = when (themeState.themeMode) {
+        ThemeMode.SYSTEM -> isSystemDark
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+    }
+    // ThemeRepository resolves the scheme (now-playing artwork, else wallpaper
+    // Monet on S+), so the UI, widgets and notification agree. Animated so
+    // the theme glides between songs instead of jumping — but the very first
+    // emission replaces a placeholder scheme, and gliding there meant ~36
+    // full-tree recolour frames during startup. Snap until settled.
+    var animateTheme by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(THEME_SETTLE_MS)
+        animateTheme = true
+    }
+    val activeColorScheme = animateColorScheme(
+        if (isDark) themeState.darkColorScheme else themeState.lightColorScheme,
+        animate = animateTheme,
+    )
+    val isNothing = themeState.navBarStyle == NavBarStyle.NOTHING
+    val typography = when {
+        isNothing && !themeState.useCustomFont ->
+            if (themeState.useBoldFont) NothingSystemBoldTypography else NothingSystemTypography
+        isNothing ->
+            if (themeState.useBoldFont) NothingBoldTypography else NothingTypography
+        !themeState.useCustomFont ->
+            if (themeState.useBoldFont) SystemBoldTypography else SystemTypography
+        themeState.useBoldFont -> PulseBoldTypography
+        else -> PulseTypography
+    }
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            runCatching {
+                window.statusBarColor = android.graphics.Color.TRANSPARENT
+                window.navigationBarColor = android.graphics.Color.TRANSPARENT
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
+                WindowCompat.getInsetsController(window, view).isAppearanceLightNavigationBars = !isDark
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                    window.isStatusBarContrastEnforced = false
+                    window.isNavigationBarContrastEnforced = false
+                }
+            }
+        }
+    }
+
+    MaterialTheme(
+        colorScheme = activeColorScheme,
+        typography = typography,
+        shapes = PulseShapes,
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            // Settings > Haptic Feedback gates every LocalHapticFeedback call in
+            // the app from this single point (the system "touch feedback"
+            // setting still applies on top when it is on).
+            val systemHaptics = LocalHapticFeedback.current
+            val appHaptics = remember(systemHaptics, themeState.uiHaptics) {
+                if (themeState.uiHaptics) systemHaptics else SilentHapticFeedback
+            }
+            // The system font has real weights, so Android's own "Bold text"
+            // adjustment thickens it everywhere, even text with an explicit
+            // fontWeight. Not used for the app font: its stroke is set by the
+            // wght axis above, and adjusting the requested weight would only
+            // fake-bold it on top.
+            val context = LocalContext.current
+            val defaultFontResolver = LocalFontFamilyResolver.current
+            val fontResolver = remember(context, themeState.useBoldFont, themeState.useCustomFont, defaultFontResolver) {
+                if (themeState.useBoldFont && !themeState.useCustomFont &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                ) {
+                    val config = Configuration(context.resources.configuration).apply {
+                        fontWeightAdjustment = BOLD_FONT_BOOST.toInt()
+                    }
+                    createFontFamilyResolver(context.createConfigurationContext(config))
+                } else {
+                    defaultFontResolver
+                }
+            }
+            CompositionLocalProvider(
+                LocalFontFamilyResolver provides fontResolver,
+                LocalHapticFeedback provides appHaptics,
+                LocalLiquidGlass provides themeState.liquidGlass,
+                LocalNavBarStyle provides themeState.navBarStyle,
+                LocalHideNavTabs provides themeState.hideNavTabs,
+                LocalUseBoldFont provides themeState.useBoldFont,
+                LocalIsDarkTheme provides isDark,
+                LocalNothingUi provides isNothing,
+            ) {
+                content()
+            }
+        }
+    }
+}
